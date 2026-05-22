@@ -33,6 +33,8 @@ public class PeliculasService {
 		
 		Pelicula existePel=buscarPorId(id);
 		if(existePel!=null) {
+
+	        pelicula.setId(id);//pasarle este set para que capture la id al actualziar
 			return peliculaRepository.save(pelicula);
 		}
 		return null;		

@@ -1,7 +1,5 @@
 package com.krakedev.apihibernate.controllers;
 
-import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -36,7 +34,7 @@ public class PeliculaController {
 		return new ResponseEntity<>(peliculaServicio.listar(),HttpStatus.OK);
 	}
 
-	@GetMapping("/{id}")
+	@GetMapping("/id/{id}")
 	public ResponseEntity<?> buscarPorId(@PathVariable Long id) {
 		return new ResponseEntity<>(peliculaServicio.buscarPorId(id),HttpStatus.OK);
 	}
@@ -51,12 +49,12 @@ public class PeliculaController {
 		return new ResponseEntity<>(peliculaServicio.eliminar(id),HttpStatus.OK);
 	}
 
-	@GetMapping("/{genero}")
+	@GetMapping("/genero/{genero}")
 	public ResponseEntity<?>  buscarPorGenero(@PathVariable  String genero){
 		return new ResponseEntity<>(peliculaServicio.buscarPorGenero(genero),HttpStatus.OK);
 	}
 
-	@GetMapping("/{disponible}")
+	@GetMapping("/disponible/{disponible}")
 	public ResponseEntity<?>  buscarPorDisponible(@PathVariable  boolean disponible){
 		return new ResponseEntity<>(buscarPorDisponible(disponible),HttpStatus.OK);
 	}
